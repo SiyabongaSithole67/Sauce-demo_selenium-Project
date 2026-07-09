@@ -18,6 +18,10 @@ public class WaitUtils {
     public static WebElement waitForVisibility(WebElement element) {
         return getWait(TimeoutConstants.EXPLICIT_WAIT).until(ExpectedConditions.visibilityOf(element));
     }
+    // wait with a custom timeout for special cases
+    public static WebElement waitForVisibility(WebElement element, int seconds) {
+        return getWait(seconds).until(ExpectedConditions.visibilityOf(element));
+    }
 
     // wait until element is clickable
     public static WebElement waitForClickability(WebElement element) {
@@ -34,8 +38,4 @@ public class WaitUtils {
         getWait(TimeoutConstants.EXPLICIT_WAIT).until(ExpectedConditions.urlContains(url));
     }
 
-    // wait with a custom timeout for special cases
-    public static WebElement waitForVisibility(WebElement element, int seconds) {
-        return getWait(seconds).until(ExpectedConditions.visibilityOf(element));
-    }
 }

@@ -62,15 +62,15 @@ public class ConfigReader {
 
         switch (env) {
             case "uat":
-                configFilePath = FrameworkConstants.QA_CONFIG;
+                configFilePath = FrameworkConstants.UAT_CONFIG;
                 break;
 //            case "prod":
 //                configFilePath = FrameworkConstants.PROD_CONFIG;
 //                break;
-//            case "qa":
-//            default:
-//                configFilePath = FrameworkConstants.UAT_CONFIG;
-//                break;
+            case "qa":
+            default:
+                configFilePath = FrameworkConstants.QA_CONFIG;
+                break;
         }
 
         // Load the properties file
